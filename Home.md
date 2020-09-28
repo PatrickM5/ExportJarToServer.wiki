@@ -10,5 +10,25 @@
 4. Stop the service
 5. Update Service File  to use your new Jar
 6. After the update, restart httpd with `sudo systemctl daemon reload`
-7. Finally restart your service.
+7. Finally restart your service. 
 8. Check to see if the service is running as it should be
+
+### Example Service File 
+[Unit]
+> Description=PesaPlus Service
+> After=network.target
+> After=systemd-user-sessions.service
+> After=network-online.target
+
+> [Service]
+> User=root
+> Type=simple
+> ExecStart=/usr/lib/jvm/java-1.8.0-openjdk/bin/java -jar /opt/pesaplus/bin/pesaplus-2.12.0.jar -Xms2G -Xmx8G
+> ExecStop=/usr/bin/kill -9 `systemctl show PesaPlus.service --property MainPID | grep -o '[[:digit:]]*'`
+
+> [Install]
+> WantedBy=multi-user.target
+
+
+
+
